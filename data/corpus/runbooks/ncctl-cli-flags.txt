@@ -1,0 +1,7 @@
+NCCTL CLI REFERENCE v4.12.0
+Global: --env <dev|staging|prod>, --dry-run, --output <table|json>, --timeout-sec <int>
+DB: ncctl db failover --env=prod --cluster=<id> --candidate=<node> --fence-old-primary=true
+DB Staging: ncctl db promote --env=staging --cluster=<id> --skip-fencing (BLOCKED in prod)
+Auth: ncctl auth jwks-flush --cluster=<all|region> --force-refresh
+Redis: ncctl redis scan-delete --shard=<shard> --pattern=<glob> --batch-size=1000
+Kafka: ncctl kafka skip-poison --group=<cg> --topic=<topic> --max-records=<int>

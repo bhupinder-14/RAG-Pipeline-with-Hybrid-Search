@@ -1,0 +1,9 @@
+CODE | HTTP | OWNER | ACTION
+ERR_AUTH_4092 | 401 | Identity | ncctl auth jwks-flush
+ERR_IDEMPOTENCY_PAYLOAD_MISMATCH | 422 | Gateway | Same x-idempotency-key with different body
+ERR_RATE_V1_LIMIT | 429 | Gateway | v1 fixed window exceeded
+ERR_RATE_V2_BUCKET_EMPTY | 429 | Gateway | v2 token bucket empty
+KAFKA_LAG_901 | 503 | Telemetry | Skip poison offsets in billing-aggregator-cg
+REDIS_OOM_503 | 503 | Cache | Unlink unbounded sess:cart:history:* keys
+DB_POOL_714 | 504 | Data | Check PgBouncer wait queue
+TLS_HANDSHAKE_882 | 502 | Mesh | Fix NTP clock skew (<500ms)
