@@ -1,0 +1,49 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - /bin/bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          grep -q '^HTTP/1\.[01] 200' <&3
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  rag-api:
+    build: .
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      BM25_INDEX_PATH: data/index_store/bm25_index.json
+      CORPUS_DIR: data/corpus
+    volumes:
+      - hf_cache:/home/rag/.cache/huggingface
+      - index_store:/app/data/index_store
+      - ./data/corpus:/app/data/corpus:ro
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=10)"]
+      start_period: 180s
+      interval: 20s
+      retries: 6
+      timeout: 12s
+volumes:
+  qdrant_storage:
+  hf_cache:
+  index_store:

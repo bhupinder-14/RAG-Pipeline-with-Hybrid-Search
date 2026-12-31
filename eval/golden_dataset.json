@@ -1,0 +1,530 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "What promotion delay and flush command mitigate ERR_AUTH_4092 after key rotation?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "postmortems/pm-01-auth-token-storm"
+    ],
+    "relevant_chunk_ids": [
+      "postmortems/pm-01-auth-token-storm::c02"
+    ],
+    "evidence": "1200000"
+  },
+  {
+    "id": "q02",
+    "category": "exact_code",
+    "split": "holdout",
+    "query": "Which MAX_JSON_NESTING_DEPTH was set after KAFKA_LAG_901?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "postmortems/pm-02-kafka-consumer-stall"
+    ],
+    "relevant_chunk_ids": [
+      "postmortems/pm-02-kafka-consumer-stall::c02"
+    ],
+    "evidence": "MAX_JSON_NESTING_DEPTH=12"
+  },
+  {
+    "id": "q03",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "Which shard and missing expiry caused REDIS_OOM_503?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "postmortems/pm-03-redis-oom-eviction"
+    ],
+    "relevant_chunk_ids": [
+      "postmortems/pm-03-redis-oom-eviction::c01"
+    ],
+    "evidence": "redis-session-shard-04"
+  },
+  {
+    "id": "q04",
+    "category": "exact_code",
+    "split": "holdout",
+    "query": "What index and timeout changes fixed DB_POOL_714?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "postmortems/pm-04-db-pool-exhaustion"
+    ],
+    "relevant_chunk_ids": [
+      "postmortems/pm-04-db-pool-exhaustion::c02"
+    ],
+    "evidence": "idx_invoices_campaign_code"
+  },
+  {
+    "id": "q05",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "How much clock skew caused TLS_HANDSHAKE_882, and which port was blocked?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "postmortems/pm-05-tls-cert-drift"
+    ],
+    "relevant_chunk_ids": [
+      "postmortems/pm-05-tls-cert-drift::c01"
+    ],
+    "evidence": "+14m clock skew"
+  },
+  {
+    "id": "q06",
+    "category": "exact_code",
+    "split": "holdout",
+    "query": "Which command clears --throttle-bytes-per-sec after a Kafka reassignment?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/kafka-rebalance"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/kafka-rebalance::c02"
+    ],
+    "evidence": "ncctl kafka clear-throttle"
+  },
+  {
+    "id": "q07",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "Which header should a read send after a write and how long does x-nc-consistency-lsn wait for a replica?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-007-read-replica-routing"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-007-read-replica-routing::c01"
+    ],
+    "evidence": "150ms"
+  },
+  {
+    "id": "q08",
+    "category": "exact_code",
+    "split": "holdout",
+    "query": "What raises HTTP 400 ERR_UNINDEXED_FILTER_FIELD?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/pagination-filtering"
+    ],
+    "relevant_chunk_ids": [
+      "api/pagination-filtering::c02"
+    ],
+    "evidence": "unindexed fields"
+  },
+  {
+    "id": "q09",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "What timestamp tolerance is used with X-NC-Signature-256?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/webhooks-spec"
+    ],
+    "relevant_chunk_ids": [
+      "api/webhooks-spec::c02"
+    ],
+    "evidence": "300s"
+  },
+  {
+    "id": "q10",
+    "category": "exact_code",
+    "split": "holdout",
+    "query": "What are the global ncctl --output choices and timeout flag?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/ncctl-cli-flags"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/ncctl-cli-flags::c01"
+    ],
+    "evidence": "--output <table|json>"
+  },
+  {
+    "id": "q11",
+    "category": "exact_code",
+    "split": "calibration",
+    "query": "What are the DEV and STAGING values for REDIS_MEM_WARN_PCT?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/env-variable-matrix"
+    ],
+    "relevant_chunk_ids": [
+      "api/env-variable-matrix::c01"
+    ],
+    "evidence": "85 | 80 | 78"
+  },
+  {
+    "id": "q12",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "Why did the ledger team accept slower commits to keep several row updates atomic?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-001-postgresql-billing"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-001-postgresql-billing::c02"
+    ],
+    "evidence": "multi-row ACID"
+  },
+  {
+    "id": "q13",
+    "category": "semantic",
+    "split": "calibration",
+    "query": "How can we replay a week of events and spread a huge tenant across partitions?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-002-kafka-telemetry"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-002-kafka-telemetry::c02"
+    ],
+    "evidence": "4 buckets"
+  },
+  {
+    "id": "q14",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "How does the client avoid synchronized retry storms and cap repeat traffic?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-003-retry-backoff"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-003-retry-backoff::c01"
+    ],
+    "evidence": "10% retry token bucket"
+  },
+  {
+    "id": "q15",
+    "category": "semantic",
+    "split": "calibration",
+    "query": "How long does the circuit breaker stay open before half-open probes?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-004-circuit-breaker"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-004-circuit-breaker::c02"
+    ],
+    "evidence": "15 seconds"
+  },
+  {
+    "id": "q16",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "What happens when I reuse the same request key but change the body?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-005-idempotency-keys"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-005-idempotency-keys::c02"
+    ],
+    "evidence": "mismatched payload returns HTTP 422"
+  },
+  {
+    "id": "q17",
+    "category": "semantic",
+    "split": "calibration",
+    "query": "Where do older log records move after the first two weeks?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "adrs/adr-006-cold-storage"
+    ],
+    "relevant_chunk_ids": [
+      "adrs/adr-006-cold-storage::c01"
+    ],
+    "evidence": "warm Zstd Parquet"
+  },
+  {
+    "id": "q18",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "How are short-lived database credentials delivered to a pod without writing to disk?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "security/secrets-management"
+    ],
+    "relevant_chunk_ids": [
+      "security/secrets-management::c01"
+    ],
+    "evidence": "tmpfs"
+  },
+  {
+    "id": "q19",
+    "category": "semantic",
+    "split": "calibration",
+    "query": "How can I cut the number of distinct metric series created by per-user labels?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/prometheus-cardinality"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/prometheus-cardinality::c02"
+    ],
+    "evidence": "labeldrop"
+  },
+  {
+    "id": "q20",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "When vacating a worker, how should we treat stateful workloads on local disks?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/k8s-node-drain"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/k8s-node-drain::c02"
+    ],
+    "evidence": "graceful operator handoff"
+  },
+  {
+    "id": "q21",
+    "category": "semantic",
+    "split": "calibration",
+    "query": "How does the cache team choose a replica for promotion if quorum disappears?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/redis-cluster-failover"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/redis-cluster-failover::c02"
+    ],
+    "evidence": "highest slave_repl_offset"
+  },
+  {
+    "id": "q22",
+    "category": "semantic",
+    "split": "holdout",
+    "query": "What traffic pattern triggers the application-layer flood runbook?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/edge-ddos-mitigation"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/edge-ddos-mitigation::c01"
+    ],
+    "evidence": "3.5x baseline"
+  },
+  {
+    "id": "q23",
+    "category": "disambiguation",
+    "split": "calibration",
+    "query": "For Pro customers on legacy gateway v1, what is the quota per minute?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/gateway-v1-rate-limits"
+    ],
+    "relevant_chunk_ids": [
+      "api/gateway-v1-rate-limits::c01"
+    ],
+    "evidence": "Pro 600 req/min"
+  },
+  {
+    "id": "q24",
+    "category": "disambiguation",
+    "split": "holdout",
+    "query": "How many requests per second and how much burst does Pro get on gateway v2?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/gateway-v2-rate-limits"
+    ],
+    "relevant_chunk_ids": [
+      "api/gateway-v2-rate-limits::c01"
+    ],
+    "evidence": "Pro 150 req/s (burst 300)"
+  },
+  {
+    "id": "q25",
+    "category": "disambiguation",
+    "split": "calibration",
+    "query": "Who must sign off before a production PostgreSQL failover?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/prod-db-failover"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/prod-db-failover::c01"
+    ],
+    "evidence": "Database On-Call Lead & IC"
+  },
+  {
+    "id": "q26",
+    "category": "disambiguation",
+    "split": "holdout",
+    "query": "For staging PostgreSQL failover, which channel gets notified and what is the recovery time?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "runbooks/staging-db-failover"
+    ],
+    "relevant_chunk_ids": [
+      "runbooks/staging-db-failover::c01"
+    ],
+    "evidence": "#eng-staging-alerts"
+  },
+  {
+    "id": "q27",
+    "category": "disambiguation",
+    "split": "calibration",
+    "query": "How long do external partner access tokens last compared with refresh tokens?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "security/external-partner-oauth"
+    ],
+    "relevant_chunk_ids": [
+      "security/external-partner-oauth::c01"
+    ],
+    "evidence": "14d"
+  },
+  {
+    "id": "q28",
+    "category": "disambiguation",
+    "split": "holdout",
+    "query": "What identity format is required for internal east-west RPC?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "security/internal-service-auth"
+    ],
+    "relevant_chunk_ids": [
+      "security/internal-service-auth::c01"
+    ],
+    "evidence": "spiffe://prod.novacloud.internal"
+  },
+  {
+    "id": "q29",
+    "category": "disambiguation",
+    "split": "calibration",
+    "query": "Under the v2 gateway SLA, what is the p99 edge latency excluding origin time?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/v2-gateway-sla"
+    ],
+    "relevant_chunk_ids": [
+      "api/v2-gateway-sla::c01"
+    ],
+    "evidence": "p99 <= 12 ms"
+  },
+  {
+    "id": "q30",
+    "category": "disambiguation",
+    "split": "holdout",
+    "query": "Under the gateway SLA, what service credit is owed for 99.50% uptime?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "api/v2-gateway-sla"
+    ],
+    "relevant_chunk_ids": [
+      "api/v2-gateway-sla::c02"
+    ],
+    "evidence": "25% credit"
+  },
+  {
+    "id": "q31",
+    "category": "disambiguation",
+    "split": "calibration",
+    "query": "Under SEC-014 how often are master keys rotated compared with data encryption keys?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "security/soc2-key-rotation-policy"
+    ],
+    "relevant_chunk_ids": [
+      "security/soc2-key-rotation-policy::c01"
+    ],
+    "evidence": "365 days"
+  },
+  {
+    "id": "q32",
+    "category": "disambiguation",
+    "split": "holdout",
+    "query": "Under SEC-014 how long are KMS audit records preserved and where?",
+    "answerable": true,
+    "relevant_doc_ids": [
+      "security/soc2-key-rotation-policy"
+    ],
+    "relevant_chunk_ids": [
+      "security/soc2-key-rotation-policy::c02"
+    ],
+    "evidence": "2,555 days"
+  },
+  {
+    "id": "q33",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "What is the Terraform state bucket name for the Frankfurt region?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q34",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "Who maintains the Android application release calendar?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q35",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "What are the monthly GPU training quotas for the vision team?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q36",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "How do I restore a deleted Elasticsearch snapshot in Azure Blob Storage?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q37",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "What is the v3 gateway Enterprise burst limit?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q38",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "How many paid vacation days does a new hire receive?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q39",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "What is the public GraphQL endpoint for invoice search?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  },
+  {
+    "id": "q40",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "Which PagerDuty phone number should I call for a production database failover?",
+    "answerable": false,
+    "relevant_doc_ids": [],
+    "relevant_chunk_ids": [],
+    "evidence": null
+  }
+]

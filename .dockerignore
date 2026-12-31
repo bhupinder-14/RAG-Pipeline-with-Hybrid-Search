@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!src/
+!src/**
+!eval/
+!eval/*.py
+!eval/golden_dataset.json
+!data/
+!data/corpus/
+!data/corpus/**
+**/__pycache__/
+**/*.pyc
+.env*
