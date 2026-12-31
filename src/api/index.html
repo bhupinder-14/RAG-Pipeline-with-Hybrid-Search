@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCloud · Engineering handbook</title>
+<style>
+:root{--paper:#f7f8f5;--ink:#162c31;--soft:#55696d;--line:#d8dfdc;--brand:#006858;--tint:#e4f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main{width:min(1050px,91%);margin:auto}
+header,.brand,nav,.tools,.row{display:flex;align-items:center;gap:16px}
+header,.tools,.row{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-weight:720;letter-spacing:-.5px;font-size:20px}
+a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:600}
+a:hover{text-decoration:underline}
+main{width:min(830px,91%);padding:clamp(42px,9vh,100px) 0 70px}
+small,.label{font:600 11px/1.6 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--brand)}
+h1{font:normal clamp(39px,6vw,62px)/1.1 Georgia,serif;letter-spacing:-1.8px;margin:12px 0}
+p{color:var(--soft);margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;background:none;border:0;font-size:14px}
+button:disabled{cursor:wait;opacity:.6}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #dc913e;outline-offset:3px}
+form,article,#welcome{background:white;border:1px solid var(--line);border-radius:14px}
+form{margin:28px 0 12px;padding:18px 20px;box-shadow:0 5px 12px #193f3210}
+form:focus-within{border-color:var(--brand)}
+textarea{display:block;outline:none;border:0;width:100%;resize:vertical;min-height:76px;font-size:19px;background:white}
+textarea::placeholder{color:#748385}
+.tools{border-top:1px solid #e7eee9;padding-top:14px;margin-top:10px}
+select{max-width:100%;padding:5px 0;font-weight:600}
+.primary{background:var(--brand);color:#fff;font-weight:600;padding:11px 21px;border-radius:9px}
+.primary:hover{background:#004d40}
+#system{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-size:13px}
+#welcome{margin-top:26px;padding:22px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+[hidden]{display:none!important}
+#notice{color:#8b451e;margin-top:16px}
+section{margin-top:35px}
+#examples{margin-top:10px;border-top:1px solid var(--line)}
+#examples button{padding:15px 0;text-align:left;display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);font-size:16px}
+#examples button:after{content:"→";color:var(--brand);font-size:19px}
+#examples button:hover{color:var(--brand)}
+article{padding:25px;margin-top:24px;overflow-wrap:anywhere}
+#answer{margin:14px 0 4px;color:var(--ink);font-size:18px;white-space:pre-wrap}
+#sources section{border-top:1px solid var(--line);margin:18px 0 0;padding-top:15px}
+blockquote{margin:8px 0 4px;padding:5px 15px;border-left:3px solid #8abeb0;color:var(--soft)}
+#tag{background:var(--tint);border-radius:4px;padding:4px 8px}
+#tag.skip{background:#fff0d9;color:#874c14}
+#elapsed,details,code{font-size:13px;color:var(--soft)}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){header{height:64px}.brand{font-size:17px}nav{gap:10px}a{font-size:12px}#welcome{align-items:flex-start;flex-direction:column}form,article{padding:14px}.primary{padding:10px 14px}select{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006858"/><path d="M8 24V11L18 19V10M28 12V25L18 17V26" stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NovaCloud</div>
+<nav><a href="/documents">Documents</a><a href="/docs">API docs</a></nav>
+</header>
+<main>
+<small>Engineering handbook</small>
+<h1>Ask the knowledge base</h1>
+<p>Search runbooks, policies and incident reports. Inspect the source behind each answer.</p>
+<div id="welcome" hidden><div><b>Start with the sample collection</b><p>Build the index once to search the local documents.</p></div><button id="index" class="primary">Index documents</button></div>
+<form id="search">
+<textarea id="question" aria-label="Question" rows="2" required minlength="2" maxlength="2000" placeholder="What happened during ERR_AUTH_4092?"></textarea>
+<div class="tools"><select id="mode" aria-label="Retrieval mode">
+<option value="hybrid_rerank">Hybrid + reranker</option><option value="hybrid">Hybrid (RRF)</option><option value="dense">Dense (BGE)</option><option value="bm25">Lexical (BM25)</option>
+</select><button class="primary" id="ask" disabled>Ask &nbsp; →</button></div>
+</form>
+<p id="system"><span id="status">Checking index…</span><span id="provider"></span></p>
+<p id="notice" role="status"></p>
+<article id="result" hidden aria-live="polite">
+<div class="row"><small id="tag"></small><span id="elapsed"></span></div>
+<p id="answer"></p>
+<div id="sources"></div>
+<details><summary>Verification and timing</summary><pre id="raw"></pre></details>
+</article>
+<section><small>Try a question</small>
+<div id="examples">
+<button>How long does the circuit breaker stay open before half-open probes?</button>
+<button>What promotion delay and flush command mitigate ERR_AUTH_4092 after key rotation?</button>
+<button>How many requests per second and how much burst does Pro get on gateway v2?</button>
+<button>What are the monthly GPU training quotas for the vision team?</button>
+</div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+async function api(path, body) {
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const data=await r.json();
+  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check your input and try again.');
+  return data;
+}
+async function refresh(){
+  try{
+    const [health,docs]=await Promise.all([api('/health/ready'),api('/documents')]);
+    $('welcome').hidden=docs.total_chunks>0;
+    $('ask').disabled=!docs.total_chunks;
+    $('status').textContent=docs.total_documents+' documents · '+docs.total_chunks+' chunks';
+    $('provider').textContent=health.provider==='mock'?'Local demo · Copies source excerpts':'Generation via '+health.provider;
+  }catch(error){$('notice').textContent=error.message;$('status').textContent='Index unavailable';}
+}
+$('index').onclick=async()=>{
+  $('index').disabled=true;$('notice').textContent='Indexing local documents…';
+  try{await api('/ingest',{rebuild:false});$('notice').textContent='';await refresh();}
+  catch(error){$('notice').textContent=error.message;}
+  finally{$('index').disabled=false;}
+};
+function render(data){
+  const tag=$('tag');
+  tag.classList.toggle('skip',data.abstained);
+  tag.textContent=data.abstained?'Abstained':'Citation checks passed';
+  $('elapsed').textContent=data.latency.total_ms.toFixed(0)+' ms';
+  const answer=$('answer');
+  answer.replaceChildren();
+  const refs=new Map(data.citations.map((c,i)=>[c.chunk_id,i+1]));
+  for(const part of data.answer.split(/(\[[^\]\n]+\])/g)){
+    const key=part.slice(1,-1);
+    if(part.startsWith('[')&&refs.has(key)){
+      const link=document.createElement('a');
+      link.href='#source-'+refs.get(key);
+      link.title=key;
+      link.textContent='['+refs.get(key)+']';
+      answer.append(link);
+    }else answer.append(document.createTextNode(part));
+  }
+  $('sources').replaceChildren();
+  for(const [i,c] of data.citations.entries()){
+    const section=document.createElement('section');
+    const file=document.createElement('b'),quote=document.createElement('blockquote'),meta=document.createElement('code');
+    section.id='source-'+(i+1);
+    file.textContent='['+(i+1)+'] '+c.source_file+(c.section_title?' · '+c.section_title:'');
+    quote.textContent=c.quote;
+    meta.textContent=c.match_type.replaceAll('_',' ')+(c.reranker_score===null?'':' · logit '+c.reranker_score.toFixed(2));
+    section.append(file,quote,meta);$('sources').append(section);
+  }
+  $('raw').textContent=JSON.stringify(data,null,2);
+  $('result').hidden=false;
+}
+$('search').onsubmit=async(event)=>{
+  event.preventDefault();
+  if($('ask').disabled)return;
+  $('ask').disabled=true;$('result').hidden=true;$('notice').textContent='Searching the index…';
+  $('question').readOnly=true;$('mode').disabled=true;
+  try{render(await api('/query',{query:$('question').value.trim(),retrieval_mode:$('mode').value}));$('notice').textContent='';}
+  catch(error){$('notice').textContent=error.message;}
+  finally{$('ask').disabled=false;$('mode').disabled=false;$('question').readOnly=false;}
+};
+$('question').oninput=$('mode').onchange=()=>{$('result').hidden=true;};
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('search').requestSubmit();}};
+for(const button of document.querySelectorAll('#examples button')){
+ button.onclick=()=>{if($('question').readOnly)return;$('question').value=button.textContent;$('question').focus();$('result').hidden=true;};
+}
+refresh();
+</script>
+</body>
+</html>

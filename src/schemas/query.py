@@ -1,17 +1,21 @@
-﻿from typing import Literal
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 RetrievalMode = Literal["dense", "bm25", "hybrid", "hybrid_rerank"]
 
 
-class QueryRequest(BaseModel):
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+
+class QueryRequest(StrictModel):
     query: str = Field(..., min_length=2, max_length=2000)
     top_k: int = Field(default=5, ge=1, le=20)
     retrieval_mode: RetrievalMode = "hybrid_rerank"
 
 
-class CitationItem(BaseModel):
+class CitationItem(StrictModel):
     chunk_id: str = Field(
         ...,
         description="Exact chunk_id from provided context, e.g. 'redis-failover::c03'",
@@ -23,7 +27,7 @@ class CitationItem(BaseModel):
     )
 
 
-class LLMGroundedOutput(BaseModel):
+class LLMGroundedOutput(StrictModel):
     sufficient_context: bool = Field(
         ...,
         description="True only if the provided chunks directly support answering the question.",
@@ -32,7 +36,7 @@ class LLMGroundedOutput(BaseModel):
         ...,
         description="Concise answer grounded strictly in context, citing sources inline like [chunk_id].",
     )
-    citations: list[CitationItem] = Field(default_factory=list)
+    citations: list[CitationItem]
 
 
 class VerifiedCitation(BaseModel):
@@ -41,7 +45,8 @@ class VerifiedCitation(BaseModel):
     source_file: str
     section_title: str | None = None
     quote: str
-    reranker_score: float
+    page_number: int | None = None
+    reranker_score: float | None
     match_type: Literal["exact_substring", "normalized_substring", "token_overlap"]
 
 
@@ -52,6 +57,7 @@ class VerificationReport(BaseModel):
     dropped_invalid_chunk_ids: list[str] = Field(default_factory=list)
     dropped_ungrounded_quotes: list[str] = Field(default_factory=list)
     dropped_orphan_inline_markers: list[str] = Field(default_factory=list)
+    uncited_sentences: int = 0
     fallback_triggered: bool = False
 
 
@@ -73,4 +79,5 @@ class QueryResponse(BaseModel):
     abstention_reason: str | None = None
     citations: list[VerifiedCitation] = Field(default_factory=list)
     verification: VerificationReport
+    top_reranker_score: float | None = None
     latency: LatencyBreakdown

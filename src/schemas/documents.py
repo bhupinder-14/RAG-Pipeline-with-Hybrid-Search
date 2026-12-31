@@ -1,4 +1,4 @@
-﻿from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ParsedSection(BaseModel):
@@ -44,7 +44,8 @@ class RetrievedChunk(BaseModel):
 
 
 class IngestRequest(BaseModel):
-    corpus_dir: str = "data/corpus"
+    model_config = ConfigDict(extra="forbid", strict=True)
+    corpus_dir: str | None = None
     rebuild: bool = True
 
 
